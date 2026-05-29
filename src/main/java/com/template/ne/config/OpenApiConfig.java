@@ -7,7 +7,6 @@ import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
-import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 
 @Configuration
@@ -23,7 +22,6 @@ public class OpenApiConfig {
 						.description("Reusable Spring Boot API template with JWT authentication, roles, and seeded admin.")
 						.version("1.0.0")
 						.contact(new Contact().name("NE Template")))
-				.addSecurityItem(new SecurityRequirement().addList(BEARER_AUTH))
 				.components(new Components()
 						.addSecuritySchemes(BEARER_AUTH, new SecurityScheme()
 								.name(BEARER_AUTH)
