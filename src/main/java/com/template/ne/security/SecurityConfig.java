@@ -47,6 +47,8 @@ public class SecurityConfig {
 						.requestMatchers(HttpMethod.GET, "/api/v1/health").permitAll()
 						.requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
 						.requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
+						.requestMatchers("/api/v1/users/admin/**", "/api/v1/users/admin").hasRole("ADMIN")
+						.requestMatchers("/api/v1/emails/admin/**").hasRole("ADMIN")
 						.requestMatchers(HttpMethod.PUT, "/api/v1/items/**").hasRole("ADMIN")
 						.requestMatchers(HttpMethod.DELETE, "/api/v1/items/**").hasRole("ADMIN")
 						.anyRequest().authenticated())

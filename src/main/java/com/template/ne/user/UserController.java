@@ -1,5 +1,7 @@
 package com.template.ne.user;
 
+import java.util.List;
+
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,6 +18,12 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 @Tag(name = "Users", description = "Authenticated user endpoints")
 public class UserController {
 
+	private final AppUserService userService;
+
+	public UserController(AppUserService userService) {
+		this.userService = userService;
+	}
+
 	@GetMapping("/me")
 	@Operation(
 			summary = "Get current user",
@@ -28,5 +36,14 @@ public class UserController {
 				user.getLastName(),
 				user.getEmail(),
 				user.getRole());
+	}
+
+	@GetMapping("/admin")
+	@Operation(
+			summary = "List all users",
+			description = "Admin endpoint. Returns all registered users in the system.",
+			security = @SecurityRequirement(name = "bearerAuth"))
+	public List<UserResponse> findAllUsers() {
+		return userService.findAllUsers();
 	}
 }
