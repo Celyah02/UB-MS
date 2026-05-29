@@ -8,7 +8,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 @Schema(description = "Login request using email and password")
 public record LoginRequest(
 		@Schema(example = "admin@example.com")
-		@NotBlank @Email String email,
+		@NotBlank(message = "Email is required") @Email(message = "Please provide a valid email address") String email,
 		@Schema(example = "Admin123!")
-		@NotBlank String password) {
+		@NotBlank(message = "Password is required") String password) {
 }

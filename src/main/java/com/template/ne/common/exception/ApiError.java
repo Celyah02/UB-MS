@@ -9,4 +9,8 @@ public record ApiError(
 		String error,
 		List<String> messages,
 		String path) {
+
+	public static ApiError of(int status, String error, List<String> messages, String path) {
+		return new ApiError(Instant.now(), status, error, messages, path);
+	}
 }
