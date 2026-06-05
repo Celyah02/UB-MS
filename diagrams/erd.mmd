@@ -1,0 +1,163 @@
+erDiagram
+    USERS {
+        bigint id PK
+        varchar full_names
+        varchar email UK
+        varchar phone_number UK
+        varchar password
+        varchar status
+        varchar role
+        varchar otp_code
+        timestamp otp_expires_at
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    AUDIT_LOGS {
+        bigint id PK
+        varchar action
+        bigint user_id FK
+        varchar email
+        text details
+        timestamp performed_at
+    }
+
+    NOTIFICATIONS {
+        bigint id PK
+        bigint user_id FK
+        varchar recipient_email
+        varchar recipient_name
+        varchar subject
+        text message
+        varchar notification_type
+        varchar status
+        boolean email_sent
+        timestamp created_at
+    }
+
+    CUSTOMERS {
+        bigint id PK
+        varchar full_names
+        varchar national_id UK
+        varchar email UK
+        varchar phone_number UK
+        varchar address
+        varchar status
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    METERS {
+        bigint id PK
+        bigint customer_id FK
+        varchar meter_number UK
+        varchar meter_type
+        date installation_date
+        varchar status
+        timestamp created_at
+    }
+
+    METER_READINGS {
+        bigint id PK
+        bigint meter_id FK
+        decimal previous_reading
+        decimal current_reading
+        date reading_date
+        int billing_month
+        int billing_year
+        decimal units_consumed
+        bigint captured_by FK
+        timestamp created_at
+    }
+
+    TARIFF_VERSIONS {
+        bigint id PK
+        varchar meter_type
+        int version_number
+        date effective_from
+        date effective_to
+        varchar pricing_model
+        decimal flat_rate_per_unit
+        varchar status
+        bigint created_by FK
+        timestamp created_at
+    }
+
+    TARIFF_TIERS {
+        bigint id PK
+        bigint tariff_version_id FK
+        decimal min_units
+        decimal max_units
+        decimal rate_per_unit
+    }
+
+    SERVICE_CHARGES {
+        bigint id PK
+        bigint tariff_version_id FK
+        varchar charge_name
+        decimal amount
+    }
+
+    TAX_CONFIGS {
+        bigint id PK
+        bigint tariff_version_id FK
+        varchar tax_name
+        decimal tax_rate_percent
+    }
+
+    PENALTY_CONFIGS {
+        bigint id PK
+        bigint tariff_version_id FK
+        varchar penalty_name
+        decimal penalty_rate_percent
+        int grace_days
+    }
+
+    BILLS {
+        bigint id PK
+        varchar bill_reference UK
+        bigint customer_id FK
+        bigint meter_id FK
+        bigint meter_reading_id FK
+        bigint tariff_version_id FK
+        int billing_month
+        int billing_year
+        decimal consumption_charge
+        decimal service_charges_total
+        decimal tax_total
+        decimal total_amount
+        decimal amount_paid
+        decimal outstanding_balance
+        varchar status
+        date due_date
+        bigint generated_by FK
+        timestamp created_at
+    }
+
+    PAYMENTS {
+        bigint id PK
+        bigint bill_id FK
+        decimal amount_paid
+        varchar payment_method
+        date payment_date
+        bigint recorded_by FK
+        timestamp created_at
+    }
+
+    USERS ||--o{ AUDIT_LOGS : "generates"
+    USERS ||--o{ NOTIFICATIONS : "receives"
+    USERS ||--o{ METER_READINGS : "captures"
+    USERS ||--o{ TARIFF_VERSIONS : "configures"
+    USERS ||--o{ BILLS : "generates"
+    USERS ||--o{ PAYMENTS : "records"
+    CUSTOMERS ||--o{ METERS : "owns"
+    CUSTOMERS ||--o{ BILLS : "receives"
+    METERS ||--o{ METER_READINGS : "has"
+    METERS ||--o{ BILLS : "linked to"
+    METER_READINGS ||--|| BILLS : "generates"
+    TARIFF_VERSIONS ||--o{ TARIFF_TIERS : "has"
+    TARIFF_VERSIONS ||--o{ SERVICE_CHARGES : "has"
+    TARIFF_VERSIONS ||--o{ TAX_CONFIGS : "has"
+    TARIFF_VERSIONS ||--o{ PENALTY_CONFIGS : "has"
+    TARIFF_VERSIONS ||--o{ BILLS : "applied to"
+    BILLS ||--o{ PAYMENTS : "paid via"

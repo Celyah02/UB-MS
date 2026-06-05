@@ -1,0 +1,32 @@
+Utility Billing System — Development Standards
+==============================================
+
+1. FILE COMMENTS
+   - Every Java file must have a brief class-level comment explaining its purpose.
+   - Non-obvious business logic should have inline comments.
+
+2. VALIDATION
+   - All request DTOs must use jakarta.validation annotations.
+   - Reuse patterns from common.validation.ValidationPatterns:
+     * RWANDA_PHONE      — phone numbers
+     * RWANDA_NATIONAL_ID — 16-digit national ID (Task 2+)
+     * STRONG_PASSWORD   — passwords
+     * OTP_CODE          — 6-digit OTP
+     * METER_NUMBER      — meter numbers (Task 2+)
+     * ISO_DATE          — date fields (Task 3+)
+   - Service layer must enforce business rules beyond DTO validation.
+
+3. NOTIFICATIONS + EMAIL
+   - All notifications must be persisted in the notifications table.
+   - All notifications must also be sent by email via NotificationService.
+   - Do not send emails directly from controllers; use NotificationService.
+
+4. DATABASE EXPORT
+   - SQL exports are stored in: src/main/resources/db/export/
+   - Re-export after schema changes:
+     pg_dump -U postgres -h localhost -d <dbname> --schema-only -f utility_billing_schema.sql
+     pg_dump -U postgres -h localhost -d <dbname> -f utility_billing_full_export.sql
+
+5. ARCHITECTURE
+   - Controller → Service → Repository → Database
+   - Use @PreAuthorize for role-based endpoint protection.

@@ -1,0 +1,76 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-06-05T11:48:50.583+01:00  INFO 25524 --- [utility-billing] [           main] c.u.billing.UtilityBillingApplication    : Starting UtilityBillingApplication v0.0.1-SNAPSHOT using Java 21.0.10 with PID 25524 (C:\Users\RCA_USER_36\Documents\javaa\java-springboot-template\target\utility-billing-0.0.1-SNAPSHOT.jar started by RCA_USER_36 in C:\Users\RCA_USER_36\Documents\javaa\java-springboot-template)
+2026-06-05T11:48:50.587+01:00  INFO 25524 --- [utility-billing] [           main] c.u.billing.UtilityBillingApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-06-05T11:48:51.430+01:00  INFO 25524 --- [utility-billing] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-05T11:48:51.497+01:00  INFO 25524 --- [utility-billing] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 55 ms. Found 13 JPA repository interfaces.
+2026-06-05T11:48:52.196+01:00  INFO 25524 --- [utility-billing] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-06-05T11:48:52.196+01:00  INFO 25524 --- [utility-billing] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-05T11:48:52.196+01:00  INFO 25524 --- [utility-billing] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-06-05T11:48:52.230+01:00  INFO 25524 --- [utility-billing] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1592 ms
+2026-06-05T11:48:52.530+01:00  INFO 25524 --- [utility-billing] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-06-05T11:48:52.616+01:00  INFO 25524 --- [utility-billing] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.12.Final
+2026-06-05T11:48:53.054+01:00  INFO 25524 --- [utility-billing] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-05T11:48:53.075+01:00  INFO 25524 --- [utility-billing] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-05T11:48:53.239+01:00  INFO 25524 --- [utility-billing] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@ef85567
+2026-06-05T11:48:53.249+01:00  INFO 25524 --- [utility-billing] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-05T11:48:53.297+01:00  INFO 25524 --- [utility-billing] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/ne]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.0
+	Default catalog/schema: ne/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-05T11:48:54.280+01:00  INFO 25524 --- [utility-billing] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-05T11:48:54.363+01:00  INFO 25524 --- [utility-billing] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-05T11:48:54.407+01:00  INFO 25524 --- [utility-billing] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-05T11:48:54.671+01:00  INFO 25524 --- [utility-billing] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-06-05T11:48:54.680+01:00  WARN 25524 --- [utility-billing] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-06-05T11:48:55.985+01:00  INFO 25524 --- [utility-billing] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-06-05T11:48:55.997+01:00  INFO 25524 --- [utility-billing] [           main] c.u.billing.UtilityBillingApplication    : Started UtilityBillingApplication in 5.814 seconds (process running for 6.255)
+Hibernate: select u1_0.id from users u1_0 where u1_0.email=? fetch first ? rows only
+2026-06-05T11:48:56.388+01:00  WARN 25524 --- [utility-billing] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-06-05T11:48:56.388+01:00  WARN 25524 --- [utility-billing] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-06-05T11:48:56.393+01:00  INFO 25524 --- [utility-billing] [           main] c.u.b.config.DatabaseRoutineInitializer  : === Applying database routines (7 files) ===
+2026-06-05T11:48:56.397+01:00  INFO 25524 --- [utility-billing] [           main] c.u.b.config.DatabaseRoutineInitializer  :   [OK] db/routines/00_drop_enum_check_constraints.sql
+2026-06-05T11:48:56.397+01:00  INFO 25524 --- [utility-billing] [           main] c.u.b.config.DatabaseRoutineInitializer  :   [OK] db/routines/01_fn_notify_bill_generated.sql
+2026-06-05T11:48:56.397+01:00  INFO 25524 --- [utility-billing] [           main] c.u.b.config.DatabaseRoutineInitializer  :   [OK] db/routines/02_fn_process_full_payment.sql
+2026-06-05T11:48:56.397+01:00  INFO 25524 --- [utility-billing] [           main] c.u.b.config.DatabaseRoutineInitializer  :   [OK] db/routines/03_trg_after_bill_insert.sql
+2026-06-05T11:48:56.397+01:00  INFO 25524 --- [utility-billing] [           main] c.u.b.config.DatabaseRoutineInitializer  :   [OK] db/routines/04_trg_before_bill_payment_update.sql
+2026-06-05T11:48:56.397+01:00  INFO 25524 --- [utility-billing] [           main] c.u.b.config.DatabaseRoutineInitializer  :   [OK] db/routines/05_sp_mark_overdue_bills.sql
+2026-06-05T11:48:56.397+01:00  INFO 25524 --- [utility-billing] [           main] c.u.b.config.DatabaseRoutineInitializer  :   [OK] db/routines/06_sp_customer_bill_summary.sql
+2026-06-05T11:48:56.397+01:00  INFO 25524 --- [utility-billing] [           main] c.u.b.config.DatabaseRoutineInitializer  : === All database routines applied successfully ===
+2026-06-05T11:49:10.799+01:00  INFO 25524 --- [utility-billing] [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-05T11:49:10.799+01:00  INFO 25524 --- [utility-billing] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-06-05T11:49:10.805+01:00  INFO 25524 --- [utility-billing] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.email,u1_0.full_names,u1_0.otp_code,u1_0.otp_expires_at,u1_0.password,u1_0.phone_number,u1_0.role,u1_0.status,u1_0.updated_at from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.email,u1_0.full_names,u1_0.otp_code,u1_0.otp_expires_at,u1_0.password,u1_0.phone_number,u1_0.role,u1_0.status,u1_0.updated_at from users u1_0 where u1_0.email=?
+Hibernate: insert into notifications (created_at,email_sent,message,notification_type,recipient_email,recipient_name,status,subject,user_id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: update notifications set created_at=?,email_sent=?,message=?,notification_type=?,recipient_email=?,recipient_name=?,status=?,subject=?,user_id=? where id=?
+Hibernate: insert into audit_logs (action,details,email,performed_at,user_id) values (?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.email,u1_0.full_names,u1_0.otp_code,u1_0.otp_expires_at,u1_0.password,u1_0.phone_number,u1_0.role,u1_0.status,u1_0.updated_at from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.email,u1_0.full_names,u1_0.otp_code,u1_0.otp_expires_at,u1_0.password,u1_0.phone_number,u1_0.role,u1_0.status,u1_0.updated_at from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.email,u1_0.full_names,u1_0.otp_code,u1_0.otp_expires_at,u1_0.password,u1_0.phone_number,u1_0.role,u1_0.status,u1_0.updated_at from users u1_0 where u1_0.email=?
+Hibernate: insert into notifications (created_at,email_sent,message,notification_type,recipient_email,recipient_name,status,subject,user_id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: update notifications set created_at=?,email_sent=?,message=?,notification_type=?,recipient_email=?,recipient_name=?,status=?,subject=?,user_id=? where id=?
+Hibernate: insert into audit_logs (action,details,email,performed_at,user_id) values (?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.email,u1_0.full_names,u1_0.otp_code,u1_0.otp_expires_at,u1_0.password,u1_0.phone_number,u1_0.role,u1_0.status,u1_0.updated_at from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.id from customers c1_0 where c1_0.national_id=? fetch first ? rows only
+Hibernate: select c1_0.id from customers c1_0 where c1_0.email=? fetch first ? rows only
+Hibernate: select c1_0.id from customers c1_0 where c1_0.phone_number=? fetch first ? rows only
+Hibernate: insert into customers (address,created_at,email,full_names,national_id,phone_number,status,updated_at) values (?,?,?,?,?,?,?,?)
+Hibernate: insert into notifications (created_at,email_sent,message,notification_type,recipient_email,recipient_name,status,subject,user_id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: update notifications set created_at=?,email_sent=?,message=?,notification_type=?,recipient_email=?,recipient_name=?,status=?,subject=?,user_id=? where id=?

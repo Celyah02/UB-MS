@@ -1,0 +1,83 @@
+flowchart TD
+    Client(["Client\n(Swagger / Postman)"])
+
+    subgraph Security["Security Layer"]
+        JWTFilter["JWT Authentication Filter\n(validates Bearer token)"]
+        SecConfig["Security Config\n(public & protected routes)"]
+    end
+
+    subgraph AuthFlow["Auth Endpoints (public)"]
+        RegCtrl["POST /api/auth/register"]
+        OtpCtrl["POST /api/auth/verify-otp"]
+        LoginCtrl["POST /api/auth/login"]
+    end
+
+    subgraph ProtectedAPI["Protected API Endpoints"]
+        UserCtrl["UserController\n/api/users"]
+        CustCtrl["CustomerController\n/api/customers"]
+        MeterCtrl["MeterController\n/api/meters"]
+        ReadCtrl["MeterReadingController\n/api/readings"]
+        TariffCtrl["TariffController\n/api/tariffs"]
+        BillCtrl["BillController\n/api/bills"]
+        PayCtrl["PaymentController\n/api/payments"]
+        NotifCtrl["NotificationController\n/api/notifications"]
+    end
+
+    subgraph Services["Service Layer"]
+        AuthSvc["AuthService\n(register, OTP, login)"]
+        UserSvc["UserService"]
+        CustSvc["CustomerService"]
+        MeterSvc["MeterService"]
+        ReadSvc["MeterReadingService"]
+        TariffSvc["TariffService"]
+        BillSvc["BillService\n(calc charges + tax)"]
+        PaySvc["PaymentService\n(partial/full, auto-PAID)"]
+        NotifSvc["NotificationService\n(DB record + email)"]
+        OtpSvc["OtpService\n(generate 6-digit OTP)"]
+        AuditSvc["AuditLogService"]
+        MailSvc["MailService\n(SMTP / Gmail)"]
+    end
+
+    subgraph Repositories["Repository Layer (Spring Data JPA)"]
+        Repos[("UserRepo · CustomerRepo\nMeterRepo · ReadingRepo\nTariffRepo · BillRepo\nPaymentRepo · NotifRepo\nAuditLogRepo")]
+    end
+
+    subgraph Database["PostgreSQL Database"]
+        Tables[("Tables:\nusers · customers · meters\nmeter_readings · tariff_versions\nbills · payments · notifications\naudit_logs")]
+        Triggers[["DB Triggers:\ntrg_after_bill_insert\ntrg_before_bill_payment_update"]]
+        Procs[["Stored Procedures:\nsp_mark_overdue_bills\nsp_customer_bill_summary"]]
+    end
+
+    Client -->|"HTTP Request"| JWTFilter
+    JWTFilter --> SecConfig
+    SecConfig -->|"No token needed"| AuthFlow
+    SecConfig -->|"Valid token + role"| ProtectedAPI
+
+    AuthFlow --> AuthSvc
+    AuthSvc --> OtpSvc
+    AuthSvc --> NotifSvc
+    AuthSvc --> AuditSvc
+
+    ProtectedAPI --> Services
+
+    CustCtrl --> CustSvc
+    MeterCtrl --> MeterSvc
+    ReadCtrl --> ReadSvc
+    TariffCtrl --> TariffSvc
+    BillCtrl --> BillSvc
+    PayCtrl --> PaySvc
+    UserCtrl --> UserSvc
+    NotifCtrl --> NotifSvc
+
+    BillSvc --> NotifSvc
+    PaySvc --> NotifSvc
+    CustSvc --> NotifSvc
+    MeterSvc --> NotifSvc
+    ReadSvc --> NotifSvc
+
+    NotifSvc --> MailSvc
+
+    Services --> Repositories
+    Repositories --> Tables
+    Tables --> Triggers
+    Tables --> Procs

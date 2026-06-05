@@ -8,11 +8,11 @@
 		<version>4.0.6</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.template</groupId>
-	<artifactId>ne</artifactId>
+	<groupId>com.utility</groupId>
+	<artifactId>utility-billing</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>utility-billing</name>
+	<description>Utility Billing System for WASAC/REG</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -104,6 +104,7 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
+					<mainClass>com.utility.billing.UtilityBillingApplication</mainClass>
 					<excludes>
 						<exclude>
 							<groupId>org.projectlombok</groupId>

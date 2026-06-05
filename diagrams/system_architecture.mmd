@@ -1,0 +1,54 @@
+graph TB
+    subgraph Client["Client Layer"]
+        Swagger["Swagger UI\nhttp://localhost:8080/swagger-ui"]
+        Postman["Postman"]
+    end
+
+    subgraph SpringBoot["Spring Boot Application (Port 8080)"]
+        subgraph Web["Web / API Layer"]
+            Controllers["REST Controllers\n(Auth · User · Customer · Meter\nReading · Tariff · Bill · Payment\nNotification)"]
+            Swagger_Doc["SpringDoc / OpenAPI 3\n(API Documentation)"]
+        end
+
+        subgraph Security["Security"]
+            JWTFilter["JWT Auth Filter"]
+            SpringSec["Spring Security\n(RBAC: ADMIN · OPERATOR\nFINANCE · CUSTOMER)"]
+        end
+
+        subgraph Business["Business Layer"]
+            Services["Services\n(AuthService · CustomerService\nMeterService · BillService\nPaymentService · TariffService\nNotificationService)"]
+            Validation["Jakarta Validation\n(DTO input validation)"]
+            ExHandler["Global Exception Handler\n(unified JSON errors)"]
+        end
+
+        subgraph Data["Data Layer"]
+            JPA["Spring Data JPA\n(Hibernate ORM)"]
+            DBInit["DatabaseRoutineInitializer\n(applies SQL routines on startup)"]
+        end
+
+        subgraph Messaging["Messaging"]
+            MailSvc["JavaMail / SMTP\n(HTML email templates)"]
+        end
+    end
+
+    subgraph Infra["Infrastructure"]
+        subgraph PostgreSQL["PostgreSQL Database"]
+            Tables["Application Tables\n(users, customers, meters,\nbills, payments, notifications...)"]
+            Triggers["PL/pgSQL Triggers\n(bill insert → notify)\n(payment update → PAID + notify)"]
+            StoredProcs["Stored Procedures\n(sp_mark_overdue_bills)\n(sp_customer_bill_summary)"]
+        end
+
+        Gmail["Gmail SMTP Server\nsmtp.gmail.com:587"]
+    end
+
+    Client -->|"HTTPS / REST"| Controllers
+    Controllers --> Security
+    Security --> Business
+    Business --> Data
+    Data --> PostgreSQL
+    Tables --> Triggers
+    Tables --> StoredProcs
+    DBInit -->|"runs on startup"| Triggers
+    DBInit -->|"runs on startup"| StoredProcs
+    MailSvc -->|"TLS"| Gmail
+    Services --> MailSvc
